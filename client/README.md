@@ -125,9 +125,13 @@ Form fields are generated dynamically from metadata in `context/itemsConstants.j
 
 ## Extending
 
-* Add authentication: include an interceptor injecting token to `api.js`.
-* Pagination: extend `itemsService.list` with page/limit params and UI controls.
-* Server filtering: pass query params (status, q, type) rather than client filtering (already partially wired via `refresh`).
+* Authentication: add an interceptor injecting token in `api.js`.
+* Pagination: extend `itemsService.list` with `page` & `limit` once backend params are confirmed.
+* Server filtering: already partially supported via `itemsService.list({ status, q, type })`.
+* Statistics: `itemsService.statsItems()` + context auto-fetch when viewing ALL.
+* Advanced search: use `searchItems`, `searchBooks`, `advancedSearchJournals`, `advancedSearchComics`.
+* Availability views: `availableItems`, `availableJournals`, `availableComics` endpoints.
+* Type-specific filters: `filterItems`, `filterBooks` as API grows.
 
 ## Scripts
 
@@ -139,6 +143,22 @@ Form fields are generated dynamically from metadata in `context/itemsConstants.j
 | preview | Serve `dist` locally |
 | check | Run lint then build (quality gate) |
 | analyze | Same as build (reserved for future bundle analysis) |
+
+## Service Layer Quick Reference
+
+Method | Description | Endpoint
+-------|-------------|---------
+list / get / create / update / remove | Generic CRUD across all items | /items, /items/:id
+searchItems | Cross-type search | /items/search
+statsItems | Cross-type statistics | /items/statistics
+filterItems | Multi-criteria filter | /items/filter
+availableItems | Available items only | /items/available
+listBooks / listJournals / listComics | Type-specific lists | /books, /journals, /comics
+searchBooks / searchJournals / searchComics | Basic search per type | /{type}/search
+advancedSearchJournals / advancedSearchComics | Extended search | /journals/advanced-search, /comics/advanced-search
+availableJournals / availableComics | Availability per type | /journals/available, /comics/available
+statsBooks | Book statistics | /books/statistics
+filterBooks | Book filtering | /books/filter
 
 ## Quality & Verification Checklist
 
